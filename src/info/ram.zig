@@ -22,11 +22,18 @@ const sysinfo_t = if (!is_wasm) extern struct {
     _f: [20 - 2 * @sizeOf(u64) - @sizeOf(u32)]u8,
 } else void;
 
+// Memoria JS de la pestaña en MB (performance.memory, solo Chromium); 0 si no disponible.
+extern "env" fn getTabMemoryMB() u32;
+
 pub fn getRamDisplay(buf: *[64]u8) []const u8 {
     if (comptime is_wasm) {
         const pages = @wasmMemorySize(0);
-        const total_mb = (pages * 64 * 1024) / (1024 * 1024);
-        return std.fmt.bufPrint(buf, "{d} MB (WASM)", .{total_mb}) catch "Error RAM";
+        const wasm_mb = (pages * 64 * 1024) / (1024 * 1024);
+        const tab_mb = getTabMemoryMB();
+        if (tab_mb > 0) {
+            return std.fmt.bufPrint(buf, "{d} MB (tab) + {d} MB (WASM)", .{ tab_mb, wasm_mb }) catch "Error RAM";
+        }
+        return std.fmt.bufPrint(buf, "{d} MB (WASM)", .{wasm_mb}) catch "Error RAM";
     } else {
         var info: sysinfo_t = undefined;
         if (std.os.linux.syscall1(.sysinfo, @intFromPtr(&info)) == 0) {
