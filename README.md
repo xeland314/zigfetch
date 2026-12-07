@@ -74,7 +74,7 @@ public/scripts/
 
 ### To build
 
-- [Zig 0.13](https://ziglang.org/download/)
+- [Zig 0.15.2](https://ziglang.org/download/)
 
 ### Optional (Linux native, for full info)
 
