@@ -88,6 +88,22 @@ public/scripts/
 
 ---
 
+## Installation
+
+The `install.sh` script builds a native Linux binary (`ReleaseSafe`) and installs it to `$PREFIX/bin` (default: `~/.local/bin`, no `sudo` needed):
+
+```bash
+./install.sh                            # build and install to ~/.local/bin
+ZIG=/path/to/zig ./install.sh           # use a zig that is not in PATH
+sudo env PREFIX=/usr/local ./install.sh # system-wide install
+./install.sh --uninstall                # remove the installed binary
+./install.sh --help
+```
+
+Use the same `PREFIX` for `--uninstall` as for the install. The script warns if `$PREFIX/bin` is not in your `PATH`.
+
+---
+
 ## Building
 
 ```bash
